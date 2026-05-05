@@ -663,6 +663,16 @@ function sendRsvp(){
   msg.classList.add('show');
   document.getElementById('rsvpBtn').style.display='none';
 }
+  document.addEventListener('click', () => {
+  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+
+  if (audio && audio.paused) {
+    audio.play().then(() => {
+      btn.classList.add('playing');
+    }).catch(() => {});
+  }
+}, { once: true });
 </script>
 </body>
 </html>

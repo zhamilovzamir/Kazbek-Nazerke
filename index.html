@@ -457,7 +457,7 @@
     <div class="rsvp-choices">
 
       <!-- Option 1: alone -->
-      <div class="rsvp-choice" id="c-alone" onclick="pickRsvp('келемін')">
+      <div class="rsvp-choice" id="c-alone" onclick="pickRsvp('alone')">
         <div class="rsvp-checkmark">
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
             <path d="M2 5L4 7.5L8 2.5" stroke="#b8973a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -474,7 +474,7 @@
       </div>
 
       <!-- Option 2: with spouse -->
-      <div class="rsvp-choice" id="c-couple" onclick="pickRsvp('жұп келеміз')">
+      <div class="rsvp-choice" id="c-couple" onclick="pickRsvp('couple')">
         <div class="rsvp-checkmark">
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
             <path d="M2 5L4 7.5L8 2.5" stroke="#b8973a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -494,7 +494,7 @@
       </div>
 
       <!-- Option 3: no -->
-      <div class="rsvp-choice" id="c-no" onclick="pickRsvp('келе алмаймын')">
+      <div class="rsvp-choice" id="c-no" onclick="pickRsvp('no')">
         <div class="rsvp-checkmark">
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
             <path d="M2 5L4 7.5L8 2.5" stroke="#b8973a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -657,13 +657,17 @@ function sendRsvp(){
   if(!rChoice){msg.textContent='Жауабыңызды таңдаңыз';msg.style.color='#a0826a';msg.classList.add('show');return;}
   const name=document.getElementById('n-'+rChoice).value.trim();
   if(!name){msg.textContent='Атыңызды жазыңыз';msg.style.color='#a0826a';msg.classList.add('show');return;}
-  if(rChoice==='келемін'){msg.textContent=`Рахмет, ${name}! Сізді тойда күтеміз.`;msg.style.color='#d4af6a';}
-  else if(rChoice==='жұп келеміз'){msg.textContent=`Рахмет! Екеуіңізді тойда күтеміз.`;msg.style.color='#d4af6a';}
+  if(rChoice==='alone'){msg.textContent=`Рахмет, ${name}! Сізді тойда күтеміз.`;msg.style.color='#d4af6a';}
+  else if(rChoice==='couple'){msg.textContent=`Рахмет! Екеуіңізді тойда күтеміз.`;msg.style.color='#d4af6a';}
   else{msg.textContent=`Түсіндік, ${name}. Ізгі тілектеріңіз үшін рахмет.`;msg.style.color='#9a8a6a';}
   fetch('https://script.google.com/macros/s/AKfycbwq-9BC0T0BFn9yYNClH_ZVnQSPSRb1zrsfP4x5MReKxHqYEIIK7KtdKcaNk3TEkpff/exec', {
     method:'POST', mode:'no-cors',
     headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ choice: rChoice, name: name, date: new Date().toLocaleString('kk-KZ') })
+    body: JSON.stringify({ 
+  choice: rChoice === 'alone' ? 'Келемін' : rChoice === 'couple' ? 'Жұбайыммен келеміз' : 'Келмеймін', 
+  name: name, 
+  date: new Date().toLocaleString('kk-KZ') 
+})
   });
   msg.classList.add('show');
   document.getElementById('rsvpBtn').style.display='none';

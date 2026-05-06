@@ -326,7 +326,7 @@
           <div>
             <span class="venue-label">Орны</span>
             <div class="venue-val">Ақ Сарай</div>
-            <div class="venue-sub">Мейрамхана · Орал қаласы</div>
+            <div class="venue-sub">Қонаева 16/2а · Орал қаласы</div>
           </div>
         </div>
         <div class="venue-sep"></div>
@@ -358,7 +358,7 @@
           <div>
             <span class="venue-label">Күні</span>
             <div class="venue-val">16 Шілде 2026</div>
-            <div class="venue-sub">Жексенбі</div>
+            <div class="venue-sub">Бейсенбі</div>
           </div>
         </div>
       </div>
@@ -425,7 +425,7 @@
   <h2 class="reveal" style="font-size:clamp(28px,5vw,52px);font-weight:300;margin-bottom:8px;">Толық ақпарат</h2>
   <p class="reveal" style="font-size:17px;font-weight:300;font-style:italic;color:var(--text-muted);">Мекенжай және шақырулар</p>
   <div class="links-row">
-    <a href="https://maps.google.com/?q=Ақ+Сарай+мейрамханасы+Орал" target="_blank" class="link-card reveal">
+    <a href="https://2gis.kz/uralsk/geo/70000001033134400" target="_blank" class="link-card reveal">
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
         <path d="M18 4C13.03 4 9 8.03 9 13c0 7.5 9 19 9 19s9-11.5 9-19c0-4.97-4.03-9-9-9Z" stroke="#b8973a" stroke-width="1" fill="rgba(184,151,58,0.08)"/>
         <circle cx="18" cy="13" r="3.5" stroke="#b8973a" stroke-width="1" fill="none"/>
@@ -660,6 +660,11 @@ function sendRsvp(){
   if(rChoice==='alone'){msg.textContent=`Рахмет, ${name}! Сізді тойда күтеміз.`;msg.style.color='#d4af6a';}
   else if(rChoice==='couple'){msg.textContent=`Рахмет! Екеуіңізді тойда күтеміз.`;msg.style.color='#d4af6a';}
   else{msg.textContent=`Түсіндік, ${name}. Ізгі тілектеріңіз үшін рахмет.`;msg.style.color='#9a8a6a';}
+  fetch('https://script.google.com/macros/s/AKfycbwq-9BC0T0BFn9yYNClH_ZVnQSPSRb1zrsfP4x5MReKxHqYEIIK7KtdKcaNk3TEkpff/exec', {
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ choice: rChoice, name: name, date: new Date().toLocaleString('kk-KZ') })
+  });
   msg.classList.add('show');
   document.getElementById('rsvpBtn').style.display='none';
 }
